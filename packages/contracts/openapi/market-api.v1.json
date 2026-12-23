@@ -1,0 +1,6225 @@
+{
+  "components": {
+    "schemas": {
+      "AllocationBucket": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "weight": {
+            "title": "Weight",
+            "type": "number"
+          }
+        },
+        "required": [
+          "label",
+          "weight"
+        ],
+        "title": "AllocationBucket",
+        "type": "object"
+      },
+      "AssetClassResponse": {
+        "properties": {
+          "category": {
+            "title": "Category",
+            "type": "string"
+          },
+          "identifier": {
+            "title": "Identifier",
+            "type": "string"
+          }
+        },
+        "required": [
+          "identifier",
+          "category"
+        ],
+        "title": "AssetClassResponse",
+        "type": "object"
+      },
+      "AssetLinkRow": {
+        "properties": {
+          "asset": {
+            "title": "Asset",
+            "type": "string"
+          },
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "identifier": {
+            "title": "Identifier",
+            "type": "string"
+          },
+          "risk_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risk Url"
+          },
+          "roa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Roa"
+          },
+          "summary_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Url"
+          }
+        },
+        "required": [
+          "identifier",
+          "asset"
+        ],
+        "title": "AssetLinkRow",
+        "type": "object"
+      },
+      "AssetSuggestion": {
+        "properties": {
+          "asset_type": {
+            "enum": [
+              "funds",
+              "equities",
+              "etfs"
+            ],
+            "title": "Asset Type",
+            "type": "string"
+          },
+          "identifier": {
+            "title": "Identifier",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "roa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Roa"
+          },
+          "source": {
+            "enum": [
+              "ft",
+              "csv",
+              "manual"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "xid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Xid"
+          }
+        },
+        "required": [
+          "label",
+          "name",
+          "identifier",
+          "symbol",
+          "asset_type",
+          "source"
+        ],
+        "title": "AssetSuggestion",
+        "type": "object"
+      },
+      "BondCurveSeries": {
+        "properties": {
+          "categories": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "latest": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Latest",
+            "type": "array"
+          },
+          "one_month": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "One Month",
+            "type": "array"
+          },
+          "one_week": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "One Week",
+            "type": "array"
+          },
+          "region_code": {
+            "title": "Region Code",
+            "type": "string"
+          },
+          "region_label": {
+            "title": "Region Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "region_code",
+          "region_label"
+        ],
+        "title": "BondCurveSeries",
+        "type": "object"
+      },
+      "BondCurvesResponse": {
+        "properties": {
+          "regions": {
+            "items": {
+              "$ref": "#/components/schemas/BondCurveSeries"
+            },
+            "title": "Regions",
+            "type": "array"
+          }
+        },
+        "title": "BondCurvesResponse",
+        "type": "object"
+      },
+      "BondYieldTableResponse": {
+        "properties": {
+          "region_code": {
+            "title": "Region Code",
+            "type": "string"
+          },
+          "region_label": {
+            "title": "Region Label",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/BondYieldTableRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "region_code",
+          "region_label"
+        ],
+        "title": "BondYieldTableResponse",
+        "type": "object"
+      },
+      "BondYieldTableRow": {
+        "properties": {
+          "current": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Current"
+          },
+          "maturity": {
+            "title": "Maturity",
+            "type": "string"
+          },
+          "one_month_ago": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "One Month Ago"
+          },
+          "one_week_ago": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "One Week Ago"
+          },
+          "today_change": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Today Change"
+          }
+        },
+        "required": [
+          "maturity"
+        ],
+        "title": "BondYieldTableRow",
+        "type": "object"
+      },
+      "ChartInstrumentRequest": {
+        "properties": {
+          "asset_type": {
+            "enum": [
+              "equities",
+              "etfs",
+              "funds",
+              "fixed_income",
+              "other"
+            ],
+            "title": "Asset Type",
+            "type": "string"
+          },
+          "bond_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "CA",
+                  "TS",
+                  "TBA",
+                  "MBS",
+                  "ABS",
+                  "CMO"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bond Type"
+          },
+          "identifier": {
+            "minLength": 1,
+            "title": "Identifier",
+            "type": "string"
+          },
+          "source_hint": {
+            "anyOf": [
+              {
+                "enum": [
+                  "alpaca",
+                  "ft",
+                  "csv",
+                  "finra",
+                  "baha"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Hint"
+          }
+        },
+        "required": [
+          "asset_type",
+          "identifier"
+        ],
+        "title": "ChartInstrumentRequest",
+        "type": "object"
+      },
+      "ChartSearchItem": {
+        "properties": {
+          "asset_type": {
+            "enum": [
+              "equities",
+              "etfs",
+              "funds",
+              "fixed_income",
+              "other"
+            ],
+            "title": "Asset Type",
+            "type": "string"
+          },
+          "bond_type": {
+            "anyOf": [
+              {
+                "enum": [
+                  "CA",
+                  "TS",
+                  "TBA",
+                  "MBS",
+                  "ABS",
+                  "CMO"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bond Type"
+          },
+          "delay_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delay Minutes"
+          },
+          "exchange": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Exchange"
+          },
+          "identifier": {
+            "title": "Identifier",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "maturity_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maturity Date"
+          },
+          "provider_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Provider Type"
+          },
+          "source": {
+            "enum": [
+              "alpaca",
+              "ft",
+              "csv",
+              "finra",
+              "baha"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "symbol": {
+            "title": "Symbol",
+            "type": "string"
+          },
+          "tradable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tradable"
+          }
+        },
+        "required": [
+          "asset_type",
+          "identifier",
+          "symbol",
+          "label",
+          "source"
+        ],
+        "title": "ChartSearchItem",
+        "type": "object"
+      },
+      "ChartSearchResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/ChartSearchItem"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "title": "ChartSearchResponse",
+        "type": "object"
+      },
+      "ChartSeriesItem": {
+        "properties": {
+          "annual_returns": {
+            "items": {
+              "$ref": "#/components/schemas/YearReturn"
+            },
+            "title": "Annual Returns",
+            "type": "array"
+          },
+          "delayed_minutes": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Delayed Minutes"
+          },
+          "feed_used": {
+            "anyOf": [
+              {
+                "enum": [
+                  "delayed_sip",
+                  "sip",
+                  "iex"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Feed Used"
+          },
+          "instrument": {
+            "$ref": "#/components/schemas/ChartInstrumentRequest"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "monthly_returns": {
+            "items": {
+              "$ref": "#/components/schemas/MonthlyReturnCell"
+            },
+            "title": "Monthly Returns",
+            "type": "array"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/ChartSeriesPoint"
+            },
+            "title": "Points",
+            "type": "array"
+          },
+          "source": {
+            "enum": [
+              "alpaca",
+              "ft",
+              "csv",
+              "finra",
+              "baha"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "status": {
+            "default": "ok",
+            "enum": [
+              "ok",
+              "fallback",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "instrument",
+          "source"
+        ],
+        "title": "ChartSeriesItem",
+        "type": "object"
+      },
+      "ChartSeriesPoint": {
+        "properties": {
+          "close": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Close"
+          },
+          "high": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High"
+          },
+          "low": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low"
+          },
+          "open": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Open"
+          },
+          "ts": {
+            "format": "date-time",
+            "title": "Ts",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "ts"
+        ],
+        "title": "ChartSeriesPoint",
+        "type": "object"
+      },
+      "ChartSeriesRequest": {
+        "properties": {
+          "feed": {
+            "default": "delayed_sip",
+            "enum": [
+              "delayed_sip",
+              "sip",
+              "iex"
+            ],
+            "title": "Feed",
+            "type": "string"
+          },
+          "from_ts": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "From Ts"
+          },
+          "instruments": {
+            "items": {
+              "$ref": "#/components/schemas/ChartInstrumentRequest"
+            },
+            "maxItems": 5,
+            "minItems": 1,
+            "title": "Instruments",
+            "type": "array"
+          },
+          "interval": {
+            "default": "1D",
+            "enum": [
+              "1Min",
+              "5Min",
+              "15Min",
+              "1H",
+              "1D"
+            ],
+            "title": "Interval",
+            "type": "string"
+          },
+          "metric": {
+            "default": "price",
+            "enum": [
+              "price",
+              "yield"
+            ],
+            "title": "Metric",
+            "type": "string"
+          },
+          "range": {
+            "default": "1Y",
+            "enum": [
+              "1D",
+              "5D",
+              "1M",
+              "3M",
+              "6M",
+              "1Y",
+              "3Y",
+              "5Y"
+            ],
+            "title": "Range",
+            "type": "string"
+          },
+          "to_ts": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "To Ts"
+          }
+        },
+        "required": [
+          "instruments"
+        ],
+        "title": "ChartSeriesRequest",
+        "type": "object"
+      },
+      "ChartSeriesResponse": {
+        "properties": {
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/ChartSeriesItem"
+            },
+            "title": "Series",
+            "type": "array"
+          }
+        },
+        "title": "ChartSeriesResponse",
+        "type": "object"
+      },
+      "CommandExecuteResponse": {
+        "properties": {
+          "action": {
+            "enum": [
+              "navigate",
+              "noop"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "ok": {
+            "title": "Ok",
+            "type": "boolean"
+          },
+          "parse": {
+            "$ref": "#/components/schemas/CommandParseResult"
+          }
+        },
+        "required": [
+          "ok",
+          "action",
+          "parse",
+          "message"
+        ],
+        "title": "CommandExecuteResponse",
+        "type": "object"
+      },
+      "CommandParseRequest": {
+        "properties": {
+          "text": {
+            "minLength": 1,
+            "title": "Text",
+            "type": "string"
+          }
+        },
+        "required": [
+          "text"
+        ],
+        "title": "CommandParseRequest",
+        "type": "object"
+      },
+      "CommandParseResult": {
+        "properties": {
+          "args": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Args",
+            "type": "array"
+          },
+          "confidence": {
+            "default": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "module_id": {
+            "anyOf": [
+              {
+                "enum": [
+                  "simulador",
+                  "comparador",
+                  "market",
+                  "fixed-income",
+                  "grafico",
+                  "fred",
+                  "news",
+                  "painel",
+                  "help"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Module Id"
+          },
+          "type": {
+            "enum": [
+              "module",
+              "unknown"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "type"
+        ],
+        "title": "CommandParseResult",
+        "type": "object"
+      },
+      "CommandSuggestResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CommandSuggestionItem"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "title": "CommandSuggestResponse",
+        "type": "object"
+      },
+      "CommandSuggestionItem": {
+        "properties": {
+          "confidence": {
+            "default": 0.0,
+            "title": "Confidence",
+            "type": "number"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "kind": {
+            "enum": [
+              "module",
+              "alias"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "module_id": {
+            "enum": [
+              "simulador",
+              "comparador",
+              "market",
+              "fixed-income",
+              "grafico",
+              "fred",
+              "news",
+              "painel",
+              "help"
+            ],
+            "title": "Module Id",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "value",
+          "label",
+          "module_id"
+        ],
+        "title": "CommandSuggestionItem",
+        "type": "object"
+      },
+      "CommoditiesResponse": {
+        "properties": {
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/CommoditySection"
+            },
+            "title": "Sections",
+            "type": "array"
+          }
+        },
+        "title": "CommoditiesResponse",
+        "type": "object"
+      },
+      "CommodityRow": {
+        "properties": {
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "change": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change"
+          },
+          "change_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Pct"
+          },
+          "commodity": {
+            "title": "Commodity",
+            "type": "string"
+          },
+          "direction": {
+            "default": "neutral",
+            "enum": [
+              "pos",
+              "neg",
+              "neutral"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "high_52w": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High 52W"
+          },
+          "high_52w_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High 52W Date"
+          },
+          "last": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last"
+          },
+          "low_52w": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low 52W"
+          },
+          "low_52w_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low 52W Date"
+          },
+          "position_52w_pct": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Position 52W Pct"
+          },
+          "summary_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Url"
+          }
+        },
+        "required": [
+          "commodity"
+        ],
+        "title": "CommodityRow",
+        "type": "object"
+      },
+      "CommoditySection": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/CommodityRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title"
+        ],
+        "title": "CommoditySection",
+        "type": "object"
+      },
+      "ComparatorAssetMetrics": {
+        "properties": {
+          "asset": {
+            "title": "Asset",
+            "type": "string"
+          },
+          "cagr": {
+            "title": "Cagr",
+            "type": "number"
+          },
+          "drawdown_min": {
+            "title": "Drawdown Min",
+            "type": "number"
+          },
+          "identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Identifier"
+          },
+          "risk_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risk Url"
+          },
+          "sharpe": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sharpe"
+          },
+          "summary_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Url"
+          },
+          "total_return": {
+            "title": "Total Return",
+            "type": "number"
+          },
+          "vol_annual": {
+            "title": "Vol Annual",
+            "type": "number"
+          }
+        },
+        "required": [
+          "asset",
+          "total_return",
+          "cagr",
+          "vol_annual",
+          "drawdown_min"
+        ],
+        "title": "ComparatorAssetMetrics",
+        "type": "object"
+      },
+      "ComparatorFtRequest": {
+        "properties": {
+          "identifiers": {
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "title": "Identifiers",
+            "type": "array"
+          },
+          "include_ft_risk": {
+            "default": true,
+            "title": "Include Ft Risk",
+            "type": "boolean"
+          },
+          "max_cache_age_days": {
+            "default": 1,
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Max Cache Age Days",
+            "type": "integer"
+          },
+          "start_date": {
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "title": "ComparatorFtRequest",
+        "type": "object"
+      },
+      "ComparatorFtResponse": {
+        "properties": {
+          "base100": {
+            "items": {
+              "$ref": "#/components/schemas/ComparatorSeriesPoint"
+            },
+            "title": "Base100",
+            "type": "array"
+          },
+          "dropped_assets": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Dropped Assets",
+            "type": "array"
+          },
+          "metrics": {
+            "items": {
+              "$ref": "#/components/schemas/ComparatorAssetMetrics"
+            },
+            "title": "Metrics",
+            "type": "array"
+          },
+          "risk": {
+            "items": {
+              "$ref": "#/components/schemas/ComparatorRiskRow"
+            },
+            "title": "Risk",
+            "type": "array"
+          }
+        },
+        "title": "ComparatorFtResponse",
+        "type": "object"
+      },
+      "ComparatorRequest": {
+        "properties": {
+          "price_series": {
+            "additionalProperties": {
+              "items": {
+                "$ref": "#/components/schemas/PortfolioSeriesPoint"
+              },
+              "type": "array"
+            },
+            "title": "Price Series",
+            "type": "object"
+          }
+        },
+        "required": [
+          "price_series"
+        ],
+        "title": "ComparatorRequest",
+        "type": "object"
+      },
+      "ComparatorRiskRow": {
+        "properties": {
+          "asset": {
+            "title": "Asset",
+            "type": "string"
+          },
+          "benchmark": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Benchmark"
+          },
+          "identifier": {
+            "title": "Identifier",
+            "type": "string"
+          },
+          "risk_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Risk Url"
+          },
+          "sharpe_1y": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sharpe 1Y"
+          },
+          "sharpe_3y": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sharpe 3Y"
+          },
+          "sharpe_5y": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sharpe 5Y"
+          },
+          "summary_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Url"
+          },
+          "vol_1y": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vol 1Y"
+          },
+          "vol_3y": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vol 3Y"
+          },
+          "vol_5y": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vol 5Y"
+          }
+        },
+        "required": [
+          "identifier",
+          "asset"
+        ],
+        "title": "ComparatorRiskRow",
+        "type": "object"
+      },
+      "ComparatorSeriesPoint": {
+        "properties": {
+          "date": {
+            "format": "date-time",
+            "title": "Date",
+            "type": "string"
+          },
+          "values": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "required": [
+          "date"
+        ],
+        "title": "ComparatorSeriesPoint",
+        "type": "object"
+      },
+      "CorrelationMatrix": {
+        "properties": {
+          "labels": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Labels",
+            "type": "array"
+          },
+          "values": {
+            "items": {
+              "items": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "type": "array"
+            },
+            "title": "Values",
+            "type": "array"
+          }
+        },
+        "title": "CorrelationMatrix",
+        "type": "object"
+      },
+      "FixedIncomeBondDetailResponse": {
+        "properties": {
+          "bond": {
+            "$ref": "#/components/schemas/FixedIncomeBondRow"
+          },
+          "bond_type": {
+            "enum": [
+              "CA",
+              "TS",
+              "TBA",
+              "MBS",
+              "ABS",
+              "CMO"
+            ],
+            "title": "Bond Type",
+            "type": "string"
+          },
+          "identifier": {
+            "title": "Identifier",
+            "type": "string"
+          },
+          "source": {
+            "enum": [
+              "official",
+              "public"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bond_type",
+          "identifier",
+          "source",
+          "bond"
+        ],
+        "title": "FixedIncomeBondDetailResponse",
+        "type": "object"
+      },
+      "FixedIncomeBondHistoryPoint": {
+        "properties": {
+          "last_sale_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Sale Price"
+          },
+          "last_sale_yield": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Sale Yield"
+          },
+          "trade_date": {
+            "title": "Trade Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "trade_date"
+        ],
+        "title": "FixedIncomeBondHistoryPoint",
+        "type": "object"
+      },
+      "FixedIncomeBondHistoryResponse": {
+        "properties": {
+          "bond_type": {
+            "enum": [
+              "CA",
+              "TS",
+              "TBA",
+              "MBS",
+              "ABS",
+              "CMO"
+            ],
+            "title": "Bond Type",
+            "type": "string"
+          },
+          "identifier": {
+            "title": "Identifier",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/FixedIncomeBondHistoryPoint"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "source": {
+            "enum": [
+              "official",
+              "public"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "bond_type",
+          "identifier",
+          "source"
+        ],
+        "title": "FixedIncomeBondHistoryResponse",
+        "type": "object"
+      },
+      "FixedIncomeBondRow": {
+        "properties": {
+          "benchmark_term_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Benchmark Term Code"
+          },
+          "bond_type": {
+            "enum": [
+              "CA",
+              "TS",
+              "TBA",
+              "MBS",
+              "ABS",
+              "CMO"
+            ],
+            "title": "Bond Type",
+            "type": "string"
+          },
+          "coupon_rate": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coupon Rate"
+          },
+          "coupon_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Coupon Type"
+          },
+          "cusip": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cusip"
+          },
+          "industry_group": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Industry Group"
+          },
+          "is_144a": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is 144A"
+          },
+          "is_callable": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Callable"
+          },
+          "is_perpetual": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Is Perpetual"
+          },
+          "issue_symbol_identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue Symbol Identifier"
+          },
+          "issuer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer Name"
+          },
+          "issuing_agency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuing Agency"
+          },
+          "last_sale_price": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Sale Price"
+          },
+          "last_sale_yield": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Sale Yield"
+          },
+          "last_trade_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Trade Date"
+          },
+          "maturity_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maturity Date"
+          },
+          "moodys_rating": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Moodys Rating"
+          },
+          "next_call_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Call Date"
+          },
+          "price_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Price Type"
+          },
+          "product_sub_type_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Product Sub Type Code"
+          },
+          "reference_data_identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reference Data Identifier"
+          },
+          "security_description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Security Description"
+          },
+          "settlement_date_month": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Settlement Date Month"
+          },
+          "standard_and_poors_rating": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Standard And Poors Rating"
+          },
+          "sub_product_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sub Product Type"
+          },
+          "trace_grade_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Trace Grade Code"
+          }
+        },
+        "required": [
+          "bond_type"
+        ],
+        "title": "FixedIncomeBondRow",
+        "type": "object"
+      },
+      "FixedIncomeBondSearchItem": {
+        "properties": {
+          "bond_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bond Type"
+          },
+          "cusip": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Cusip"
+          },
+          "issue_symbol_identifier": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issue Symbol Identifier"
+          },
+          "issuer_name": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Issuer Name"
+          },
+          "maturity_date": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maturity Date"
+          }
+        },
+        "title": "FixedIncomeBondSearchItem",
+        "type": "object"
+      },
+      "FixedIncomeBondsResponse": {
+        "properties": {
+          "bond_type": {
+            "enum": [
+              "CA",
+              "TS",
+              "TBA",
+              "MBS",
+              "ABS",
+              "CMO"
+            ],
+            "title": "Bond Type",
+            "type": "string"
+          },
+          "has_next": {
+            "title": "Has Next",
+            "type": "boolean"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "page_size": {
+            "title": "Page Size",
+            "type": "integer"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/FixedIncomeBondRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "source": {
+            "enum": [
+              "official",
+              "public"
+            ],
+            "title": "Source",
+            "type": "string"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "bond_type",
+          "page",
+          "page_size",
+          "total",
+          "has_next",
+          "source"
+        ],
+        "title": "FixedIncomeBondsResponse",
+        "type": "object"
+      },
+      "FixedIncomeIssuerSuggestResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FixedIncomeIssuerSuggestion"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "source": {
+            "enum": [
+              "official",
+              "public"
+            ],
+            "title": "Source",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source"
+        ],
+        "title": "FixedIncomeIssuerSuggestResponse",
+        "type": "object"
+      },
+      "FixedIncomeIssuerSuggestion": {
+        "properties": {
+          "bond_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Bond Type"
+          },
+          "issuer_name": {
+            "title": "Issuer Name",
+            "type": "string"
+          },
+          "match_type": {
+            "enum": [
+              "prefix",
+              "contains"
+            ],
+            "title": "Match Type",
+            "type": "string"
+          },
+          "sample_count": {
+            "default": 1,
+            "title": "Sample Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "issuer_name",
+          "match_type"
+        ],
+        "title": "FixedIncomeIssuerSuggestion",
+        "type": "object"
+      },
+      "FredSearchItem": {
+        "properties": {
+          "frequency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Frequency"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "observation_end": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observation End"
+          },
+          "observation_start": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observation Start"
+          },
+          "seasonal_adjustment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seasonal Adjustment"
+          },
+          "series_id": {
+            "title": "Series Id",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "units": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Units"
+          }
+        },
+        "required": [
+          "series_id",
+          "title",
+          "label"
+        ],
+        "title": "FredSearchItem",
+        "type": "object"
+      },
+      "FredSearchResponse": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FredSearchItem"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "title": "FredSearchResponse",
+        "type": "object"
+      },
+      "FredSeriesItem": {
+        "properties": {
+          "frequency": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Frequency"
+          },
+          "last_updated": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Updated"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Message"
+          },
+          "notes": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Notes"
+          },
+          "observation_end": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observation End"
+          },
+          "observation_start": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observation Start"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/FredSeriesPoint"
+            },
+            "title": "Points",
+            "type": "array"
+          },
+          "seasonal_adjustment": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seasonal Adjustment"
+          },
+          "series_id": {
+            "title": "Series Id",
+            "type": "string"
+          },
+          "status": {
+            "default": "ok",
+            "enum": [
+              "ok",
+              "error"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "units": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Units"
+          }
+        },
+        "required": [
+          "series_id",
+          "title"
+        ],
+        "title": "FredSeriesItem",
+        "type": "object"
+      },
+      "FredSeriesPoint": {
+        "properties": {
+          "ts": {
+            "format": "date-time",
+            "title": "Ts",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          }
+        },
+        "required": [
+          "ts"
+        ],
+        "title": "FredSeriesPoint",
+        "type": "object"
+      },
+      "FredSeriesRequest": {
+        "properties": {
+          "aggregation_method": {
+            "default": "avg",
+            "enum": [
+              "avg",
+              "sum",
+              "eop"
+            ],
+            "title": "Aggregation Method",
+            "type": "string"
+          },
+          "frequency": {
+            "default": "native",
+            "enum": [
+              "native",
+              "d",
+              "w",
+              "m",
+              "q",
+              "sa",
+              "a"
+            ],
+            "title": "Frequency",
+            "type": "string"
+          },
+          "observation_end": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observation End"
+          },
+          "observation_start": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observation Start"
+          },
+          "series_ids": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4,
+            "minItems": 1,
+            "title": "Series Ids",
+            "type": "array"
+          },
+          "units": {
+            "default": "lin",
+            "enum": [
+              "lin",
+              "chg",
+              "ch1",
+              "pch",
+              "pc1",
+              "pca",
+              "cch",
+              "cca",
+              "log"
+            ],
+            "title": "Units",
+            "type": "string"
+          }
+        },
+        "required": [
+          "series_ids"
+        ],
+        "title": "FredSeriesRequest",
+        "type": "object"
+      },
+      "FredSeriesResponse": {
+        "properties": {
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/FredSeriesItem"
+            },
+            "title": "Series",
+            "type": "array"
+          }
+        },
+        "title": "FredSeriesResponse",
+        "type": "object"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "HelpFaqResponse": {
+        "properties": {
+          "functions": {
+            "items": {
+              "$ref": "#/components/schemas/HelpFunctionItem"
+            },
+            "title": "Functions",
+            "type": "array"
+          },
+          "subtitle": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Subtitle"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "updated_at"
+        ],
+        "title": "HelpFaqResponse",
+        "type": "object"
+      },
+      "HelpFunctionItem": {
+        "properties": {
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Aliases",
+            "type": "array"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "description"
+        ],
+        "title": "HelpFunctionItem",
+        "type": "object"
+      },
+      "LaunchpadCreateRequest": {
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "set_default": {
+            "default": false,
+            "title": "Set Default",
+            "type": "boolean"
+          },
+          "widgets": {
+            "items": {
+              "$ref": "#/components/schemas/LaunchpadWidgetInstance"
+            },
+            "title": "Widgets",
+            "type": "array"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "LaunchpadCreateRequest",
+        "type": "object"
+      },
+      "LaunchpadDuplicateRequest": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 120,
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name"
+          }
+        },
+        "title": "LaunchpadDuplicateRequest",
+        "type": "object"
+      },
+      "LaunchpadListResponse": {
+        "properties": {
+          "default_launchpad_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Default Launchpad Id"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/LaunchpadSummary"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "title": "LaunchpadListResponse",
+        "type": "object"
+      },
+      "LaunchpadOperationResponse": {
+        "properties": {
+          "ok": {
+            "default": true,
+            "title": "Ok",
+            "type": "boolean"
+          }
+        },
+        "title": "LaunchpadOperationResponse",
+        "type": "object"
+      },
+      "LaunchpadSnapshot": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "is_default": {
+            "default": false,
+            "title": "Is Default",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "revision": {
+            "default": 1,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "schema_version": {
+            "default": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "widgets": {
+            "items": {
+              "$ref": "#/components/schemas/LaunchpadWidgetInstance"
+            },
+            "title": "Widgets",
+            "type": "array"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "created_at",
+          "updated_at"
+        ],
+        "title": "LaunchpadSnapshot",
+        "type": "object"
+      },
+      "LaunchpadSummary": {
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "is_default": {
+            "default": false,
+            "title": "Is Default",
+            "type": "boolean"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "revision": {
+            "default": 1,
+            "title": "Revision",
+            "type": "integer"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          },
+          "widget_count": {
+            "default": 0,
+            "title": "Widget Count",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "updated_at"
+        ],
+        "title": "LaunchpadSummary",
+        "type": "object"
+      },
+      "LaunchpadUpdateRequest": {
+        "properties": {
+          "description": {
+            "anyOf": [
+              {
+                "maxLength": 500,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description"
+          },
+          "expected_revision": {
+            "minimum": 1.0,
+            "title": "Expected Revision",
+            "type": "integer"
+          },
+          "is_default": {
+            "default": false,
+            "title": "Is Default",
+            "type": "boolean"
+          },
+          "name": {
+            "maxLength": 120,
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "widgets": {
+            "items": {
+              "$ref": "#/components/schemas/LaunchpadWidgetInstance"
+            },
+            "title": "Widgets",
+            "type": "array"
+          }
+        },
+        "required": [
+          "expected_revision",
+          "name"
+        ],
+        "title": "LaunchpadUpdateRequest",
+        "type": "object"
+      },
+      "LaunchpadWidgetInstance": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "layout": {
+            "$ref": "#/components/schemas/LaunchpadWidgetLayout"
+          },
+          "link_group": {
+            "default": "off",
+            "enum": [
+              "off",
+              "A",
+              "B",
+              "C"
+            ],
+            "title": "Link Group",
+            "type": "string"
+          },
+          "state": {
+            "additionalProperties": true,
+            "title": "State",
+            "type": "object"
+          },
+          "state_version": {
+            "default": 1,
+            "title": "State Version",
+            "type": "integer"
+          },
+          "title": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Title"
+          },
+          "type": {
+            "enum": [
+              "chart",
+              "news_list",
+              "news_tv",
+              "markets",
+              "fixed_income"
+            ],
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "layout"
+        ],
+        "title": "LaunchpadWidgetInstance",
+        "type": "object"
+      },
+      "LaunchpadWidgetLayout": {
+        "properties": {
+          "h": {
+            "default": 6,
+            "title": "H",
+            "type": "integer"
+          },
+          "max_h": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max H"
+          },
+          "max_w": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Max W"
+          },
+          "min_h": {
+            "default": 2,
+            "title": "Min H",
+            "type": "integer"
+          },
+          "min_w": {
+            "default": 2,
+            "title": "Min W",
+            "type": "integer"
+          },
+          "w": {
+            "default": 6,
+            "title": "W",
+            "type": "integer"
+          },
+          "x": {
+            "default": 0,
+            "title": "X",
+            "type": "integer"
+          },
+          "y": {
+            "default": 0,
+            "title": "Y",
+            "type": "integer"
+          }
+        },
+        "title": "LaunchpadWidgetLayout",
+        "type": "object"
+      },
+      "MarketMoverRow": {
+        "properties": {
+          "change": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change"
+          },
+          "change_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Pct"
+          },
+          "chart_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chart Url"
+          },
+          "direction": {
+            "default": "neutral",
+            "enum": [
+              "pos",
+              "neg",
+              "neutral"
+            ],
+            "title": "Direction",
+            "type": "string"
+          },
+          "last": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "summary_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Url"
+          },
+          "symbol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Symbol"
+          },
+          "volume": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Volume"
+          }
+        },
+        "required": [
+          "name"
+        ],
+        "title": "MarketMoverRow",
+        "type": "object"
+      },
+      "MarketMoverSetOption": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "title": "MarketMoverSetOption",
+        "type": "object"
+      },
+      "MarketMoverTable": {
+        "properties": {
+          "caption": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Caption"
+          },
+          "ranking_type": {
+            "enum": [
+              "percentgainers",
+              "percentlosers",
+              "highestvolume"
+            ],
+            "title": "Ranking Type",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/MarketMoverRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "ranking_type",
+          "title"
+        ],
+        "title": "MarketMoverTable",
+        "type": "object"
+      },
+      "MarketMoversResponse": {
+        "properties": {
+          "ranking_set": {
+            "title": "Ranking Set",
+            "type": "string"
+          },
+          "ranking_set_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ranking Set Label"
+          },
+          "tables": {
+            "items": {
+              "$ref": "#/components/schemas/MarketMoverTable"
+            },
+            "title": "Tables",
+            "type": "array"
+          }
+        },
+        "required": [
+          "ranking_set"
+        ],
+        "title": "MarketMoversResponse",
+        "type": "object"
+      },
+      "ModuleDescriptor": {
+        "properties": {
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Aliases",
+            "type": "array"
+          },
+          "description": {
+            "title": "Description",
+            "type": "string"
+          },
+          "id": {
+            "enum": [
+              "simulador",
+              "comparador",
+              "market",
+              "fixed-income",
+              "grafico",
+              "fred",
+              "news",
+              "painel",
+              "help"
+            ],
+            "title": "Id",
+            "type": "string"
+          },
+          "status": {
+            "default": "active",
+            "enum": [
+              "active",
+              "beta",
+              "planned"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "description"
+        ],
+        "title": "ModuleDescriptor",
+        "type": "object"
+      },
+      "MonthlyReturnCell": {
+        "properties": {
+          "month": {
+            "title": "Month",
+            "type": "string"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "year",
+          "month"
+        ],
+        "title": "MonthlyReturnCell",
+        "type": "object"
+      },
+      "NewsItem": {
+        "properties": {
+          "category": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Category"
+          },
+          "guid": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Guid"
+          },
+          "headline": {
+            "title": "Headline",
+            "type": "string"
+          },
+          "image_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Image Url"
+          },
+          "published_at": {
+            "format": "date-time",
+            "title": "Published At",
+            "type": "string"
+          },
+          "source": {
+            "title": "Source",
+            "type": "string"
+          },
+          "summary": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary"
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Tags",
+            "type": "array"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source",
+          "headline",
+          "url",
+          "published_at"
+        ],
+        "title": "NewsItem",
+        "type": "object"
+      },
+      "NewsLeadPreview": {
+        "properties": {
+          "lead_paragraph": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lead Paragraph"
+          },
+          "url": {
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url"
+        ],
+        "title": "NewsLeadPreview",
+        "type": "object"
+      },
+      "PortfolioAssetInput": {
+        "properties": {
+          "asset_class": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Asset Class"
+          },
+          "identifier": {
+            "minLength": 1,
+            "title": "Identifier",
+            "type": "string"
+          },
+          "weight": {
+            "default": 0.0,
+            "title": "Weight",
+            "type": "number"
+          }
+        },
+        "required": [
+          "identifier"
+        ],
+        "title": "PortfolioAssetInput",
+        "type": "object"
+      },
+      "PortfolioRenameRequest": {
+        "properties": {
+          "new_name": {
+            "minLength": 1,
+            "title": "New Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "new_name"
+        ],
+        "title": "PortfolioRenameRequest",
+        "type": "object"
+      },
+      "PortfolioSaveRequest": {
+        "properties": {
+          "assets": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioAssetInput"
+            },
+            "minItems": 1,
+            "title": "Assets",
+            "type": "array"
+          },
+          "initial_value": {
+            "default": 10000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Initial Value",
+            "type": "number"
+          },
+          "name": {
+            "minLength": 1,
+            "title": "Name",
+            "type": "string"
+          },
+          "rebalance_monthly": {
+            "default": true,
+            "title": "Rebalance Monthly",
+            "type": "boolean"
+          },
+          "start_date": {
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "start_date"
+        ],
+        "title": "PortfolioSaveRequest",
+        "type": "object"
+      },
+      "PortfolioSeriesPoint": {
+        "properties": {
+          "date": {
+            "format": "date-time",
+            "title": "Date",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "number"
+          }
+        },
+        "required": [
+          "date",
+          "value"
+        ],
+        "title": "PortfolioSeriesPoint",
+        "type": "object"
+      },
+      "PortfolioSummary": {
+        "properties": {
+          "asset_count": {
+            "title": "Asset Count",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "asset_count"
+        ],
+        "title": "PortfolioSummary",
+        "type": "object"
+      },
+      "QuoteRow": {
+        "properties": {
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "change": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change"
+          },
+          "change_pct": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Pct"
+          },
+          "high_52w": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "High 52W"
+          },
+          "index": {
+            "title": "Index",
+            "type": "string"
+          },
+          "last": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last"
+          },
+          "low_52w": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Low 52W"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "session": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Session"
+          },
+          "summary_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Summary Url"
+          },
+          "symbol": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Symbol"
+          },
+          "tab": {
+            "title": "Tab",
+            "type": "string"
+          }
+        },
+        "required": [
+          "region",
+          "tab",
+          "index"
+        ],
+        "title": "QuoteRow",
+        "type": "object"
+      },
+      "QuotesResponse": {
+        "properties": {
+          "as_of": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "As Of"
+          },
+          "region": {
+            "title": "Region",
+            "type": "string"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/QuoteRow"
+            },
+            "title": "Rows",
+            "type": "array"
+          }
+        },
+        "required": [
+          "region"
+        ],
+        "title": "QuotesResponse",
+        "type": "object"
+      },
+      "SimulatorFtRunRequest": {
+        "properties": {
+          "assets": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioAssetInput"
+            },
+            "minItems": 1,
+            "title": "Assets",
+            "type": "array"
+          },
+          "closed_month_only": {
+            "default": false,
+            "title": "Closed Month Only",
+            "type": "boolean"
+          },
+          "initial_value": {
+            "default": 10000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Initial Value",
+            "type": "number"
+          },
+          "max_cache_age_days": {
+            "default": 1,
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Max Cache Age Days",
+            "type": "integer"
+          },
+          "rebalance_monthly": {
+            "default": true,
+            "title": "Rebalance Monthly",
+            "type": "boolean"
+          },
+          "start_date": {
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "title": "SimulatorFtRunRequest",
+        "type": "object"
+      },
+      "SimulatorFtRunResponse": {
+        "properties": {
+          "allocations_by_asset": {
+            "items": {
+              "$ref": "#/components/schemas/AllocationBucket"
+            },
+            "title": "Allocations By Asset",
+            "type": "array"
+          },
+          "allocations_by_class": {
+            "items": {
+              "$ref": "#/components/schemas/AllocationBucket"
+            },
+            "title": "Allocations By Class",
+            "type": "array"
+          },
+          "annual_returns": {
+            "items": {
+              "$ref": "#/components/schemas/YearReturn"
+            },
+            "title": "Annual Returns",
+            "type": "array"
+          },
+          "correlation_annual": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CorrelationMatrix"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "correlation_monthly": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CorrelationMatrix"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "drawdown_series": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioSeriesPoint"
+            },
+            "title": "Drawdown Series",
+            "type": "array"
+          },
+          "dropped_assets": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Dropped Assets",
+            "type": "array"
+          },
+          "links": {
+            "items": {
+              "$ref": "#/components/schemas/AssetLinkRow"
+            },
+            "title": "Links",
+            "type": "array"
+          },
+          "metrics": {
+            "$ref": "#/components/schemas/SimulatorRunResponse"
+          },
+          "monthly_returns": {
+            "items": {
+              "$ref": "#/components/schemas/MonthlyReturnCell"
+            },
+            "title": "Monthly Returns",
+            "type": "array"
+          },
+          "performance_base100": {
+            "items": {
+              "$ref": "#/components/schemas/ComparatorSeriesPoint"
+            },
+            "title": "Performance Base100",
+            "type": "array"
+          },
+          "portfolio_roa": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Portfolio Roa"
+          },
+          "prices_monthly": {
+            "items": {
+              "$ref": "#/components/schemas/ComparatorSeriesPoint"
+            },
+            "title": "Prices Monthly",
+            "type": "array"
+          },
+          "series": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioSeriesPoint"
+            },
+            "title": "Series",
+            "type": "array"
+          },
+          "trailing_returns": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "title": "Trailing Returns",
+            "type": "object"
+          }
+        },
+        "required": [
+          "metrics"
+        ],
+        "title": "SimulatorFtRunResponse",
+        "type": "object"
+      },
+      "SimulatorPdfExportRequest": {
+        "properties": {
+          "assets": {
+            "items": {
+              "$ref": "#/components/schemas/PortfolioAssetInput"
+            },
+            "minItems": 1,
+            "title": "Assets",
+            "type": "array"
+          },
+          "closed_month_only": {
+            "default": false,
+            "title": "Closed Month Only",
+            "type": "boolean"
+          },
+          "initial_value": {
+            "default": 10000.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Initial Value",
+            "type": "number"
+          },
+          "max_cache_age_days": {
+            "default": 1,
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Max Cache Age Days",
+            "type": "integer"
+          },
+          "portfolio_name": {
+            "default": "Carteira",
+            "title": "Portfolio Name",
+            "type": "string"
+          },
+          "rebalance_monthly": {
+            "default": true,
+            "title": "Rebalance Monthly",
+            "type": "boolean"
+          },
+          "start_date": {
+            "format": "date",
+            "title": "Start Date",
+            "type": "string"
+          },
+          "template": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": "classic",
+            "title": "Template"
+          }
+        },
+        "required": [
+          "start_date"
+        ],
+        "title": "SimulatorPdfExportRequest",
+        "type": "object"
+      },
+      "SimulatorRunRequest": {
+        "properties": {
+          "initial_value": {
+            "exclusiveMinimum": 0.0,
+            "title": "Initial Value",
+            "type": "number"
+          },
+          "price_series": {
+            "additionalProperties": {
+              "items": {
+                "$ref": "#/components/schemas/PortfolioSeriesPoint"
+              },
+              "type": "array"
+            },
+            "title": "Price Series",
+            "type": "object"
+          },
+          "rebalance_monthly": {
+            "default": true,
+            "title": "Rebalance Monthly",
+            "type": "boolean"
+          },
+          "weights": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "title": "Weights",
+            "type": "object"
+          }
+        },
+        "required": [
+          "initial_value",
+          "price_series",
+          "weights"
+        ],
+        "title": "SimulatorRunRequest",
+        "type": "object"
+      },
+      "SimulatorRunResponse": {
+        "properties": {
+          "cagr": {
+            "title": "Cagr",
+            "type": "number"
+          },
+          "drawdown_min": {
+            "title": "Drawdown Min",
+            "type": "number"
+          },
+          "last_value": {
+            "title": "Last Value",
+            "type": "number"
+          },
+          "monthly_return_mean": {
+            "title": "Monthly Return Mean",
+            "type": "number"
+          },
+          "vol_annual": {
+            "title": "Vol Annual",
+            "type": "number"
+          }
+        },
+        "required": [
+          "cagr",
+          "vol_annual",
+          "last_value",
+          "monthly_return_mean",
+          "drawdown_min"
+        ],
+        "title": "SimulatorRunResponse",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "YearReturn": {
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "year": {
+            "title": "Year",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "year"
+        ],
+        "title": "YearReturn",
+        "type": "object"
+      }
+    }
+  },
+  "info": {
+    "title": "AtlasFinance Market API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/": {
+      "get": {
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Root"
+      }
+    },
+    "/api/v1/assets/classify": {
+      "get": {
+        "operationId": "assets_classify_api_v1_assets_classify_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetClassResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Assets Classify",
+        "tags": [
+          "assets"
+        ]
+      }
+    },
+    "/api/v1/assets/search": {
+      "get": {
+        "operationId": "assets_search_api_v1_assets_search_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "default": "all",
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 12,
+              "maximum": 30,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AssetSuggestion"
+                  },
+                  "title": "Response Assets Search Api V1 Assets Search Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Assets Search",
+        "tags": [
+          "assets"
+        ]
+      }
+    },
+    "/api/v1/chart/search": {
+      "get": {
+        "operationId": "chart_search_endpoint_api_v1_chart_search_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": false,
+            "schema": {
+              "default": "all",
+              "title": "Kind",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 12,
+              "maximum": 20,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChartSearchResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Chart Search Endpoint",
+        "tags": [
+          "chart"
+        ]
+      }
+    },
+    "/api/v1/chart/series": {
+      "post": {
+        "operationId": "chart_series_endpoint_api_v1_chart_series_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChartSeriesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChartSeriesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Chart Series Endpoint",
+        "tags": [
+          "chart"
+        ]
+      }
+    },
+    "/api/v1/commands/execute": {
+      "post": {
+        "operationId": "execute_command_endpoint_api_v1_commands_execute_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandParseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandExecuteResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Execute Command Endpoint",
+        "tags": [
+          "commands"
+        ]
+      }
+    },
+    "/api/v1/commands/parse": {
+      "post": {
+        "operationId": "parse_command_endpoint_api_v1_commands_parse_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandParseRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandParseResult"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Parse Command Endpoint",
+        "tags": [
+          "commands"
+        ]
+      }
+    },
+    "/api/v1/commands/suggest": {
+      "get": {
+        "operationId": "suggest_commands_endpoint_api_v1_commands_suggest_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "default": "",
+              "maxLength": 120,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 8,
+              "maximum": 20,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandSuggestResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Suggest Commands Endpoint",
+        "tags": [
+          "commands"
+        ]
+      }
+    },
+    "/api/v1/comparator/run": {
+      "post": {
+        "operationId": "comparator_run_api_v1_comparator_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComparatorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ComparatorAssetMetrics"
+                  },
+                  "title": "Response Comparator Run Api V1 Comparator Run Post",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Comparator Run",
+        "tags": [
+          "comparator"
+        ]
+      }
+    },
+    "/api/v1/comparator/run-ft": {
+      "post": {
+        "operationId": "comparator_run_ft_api_v1_comparator_run_ft_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ComparatorFtRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ComparatorFtResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Comparator Run Ft",
+        "tags": [
+          "comparator"
+        ]
+      }
+    },
+    "/api/v1/fixed-income/bonds": {
+      "get": {
+        "operationId": "fixed_income_bonds_api_v1_fixed_income_bonds_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "bond_type",
+            "required": false,
+            "schema": {
+              "default": "CA",
+              "maxLength": 3,
+              "minLength": 2,
+              "title": "Bond Type",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "title": "Page",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page_size",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Page Size",
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Q"
+            }
+          },
+          {
+            "in": "query",
+            "name": "issuer_name",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Issuer Name"
+            }
+          },
+          {
+            "in": "query",
+            "name": "issuer_names",
+            "required": false,
+            "schema": {
+              "default": [],
+              "items": {
+                "type": "string"
+              },
+              "title": "Issuer Names",
+              "type": "array"
+            }
+          },
+          {
+            "in": "query",
+            "name": "issuer_exact",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Issuer Exact",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": "lastTradeDate",
+              "title": "Sort"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort_order",
+            "required": false,
+            "schema": {
+              "default": "desc",
+              "pattern": "^(asc|desc)$",
+              "title": "Sort Order",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "coupon_min",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Coupon Min"
+            }
+          },
+          {
+            "in": "query",
+            "name": "coupon_max",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Coupon Max"
+            }
+          },
+          {
+            "in": "query",
+            "name": "yield_min",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Yield Min"
+            }
+          },
+          {
+            "in": "query",
+            "name": "yield_max",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Yield Max"
+            }
+          },
+          {
+            "in": "query",
+            "name": "price_min",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Price Min"
+            }
+          },
+          {
+            "in": "query",
+            "name": "price_max",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Price Max"
+            }
+          },
+          {
+            "in": "query",
+            "name": "maturity_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Maturity From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "maturity_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Maturity To"
+            }
+          },
+          {
+            "in": "query",
+            "name": "last_trade_from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Last Trade From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "last_trade_to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Last Trade To"
+            }
+          },
+          {
+            "in": "query",
+            "name": "is_callable",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is Callable"
+            }
+          },
+          {
+            "in": "query",
+            "name": "is_144a",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Is 144A"
+            }
+          },
+          {
+            "in": "query",
+            "name": "industry_group",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Industry Group"
+            }
+          },
+          {
+            "in": "query",
+            "name": "trace_grade",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Trace Grade"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sp_rating",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Sp Rating"
+            }
+          },
+          {
+            "in": "query",
+            "name": "moody_rating",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Moody Rating"
+            }
+          },
+          {
+            "in": "query",
+            "name": "not_matured_only",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Not Matured Only",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "exclude_empty_price",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Exclude Empty Price",
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "exclude_empty_yield",
+            "required": false,
+            "schema": {
+              "default": false,
+              "title": "Exclude Empty Yield",
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixedIncomeBondsResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Fixed Income Bonds",
+        "tags": [
+          "fixed-income"
+        ]
+      }
+    },
+    "/api/v1/fixed-income/bonds/search": {
+      "get": {
+        "operationId": "fixed_income_bond_search_api_v1_fixed_income_bonds_search_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "minLength": 1,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "bond_type",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 3,
+                  "minLength": 2,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Bond Type"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 12,
+              "maximum": 30,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/FixedIncomeBondSearchItem"
+                  },
+                  "title": "Response Fixed Income Bond Search Api V1 Fixed Income Bonds Search Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Fixed Income Bond Search",
+        "tags": [
+          "fixed-income"
+        ]
+      }
+    },
+    "/api/v1/fixed-income/bonds/{bond_type}/{identifier}": {
+      "get": {
+        "operationId": "fixed_income_bond_detail_api_v1_fixed_income_bonds__bond_type___identifier__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "bond_type",
+            "required": true,
+            "schema": {
+              "title": "Bond Type",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "title": "Identifier",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixedIncomeBondDetailResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Fixed Income Bond Detail",
+        "tags": [
+          "fixed-income"
+        ]
+      }
+    },
+    "/api/v1/fixed-income/bonds/{bond_type}/{identifier}/history": {
+      "get": {
+        "operationId": "fixed_income_bond_history_api_v1_fixed_income_bonds__bond_type___identifier__history_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "bond_type",
+            "required": true,
+            "schema": {
+              "title": "Bond Type",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "identifier",
+            "required": true,
+            "schema": {
+              "title": "Identifier",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "from",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "format": "date",
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixedIncomeBondHistoryResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Fixed Income Bond History",
+        "tags": [
+          "fixed-income"
+        ]
+      }
+    },
+    "/api/v1/fixed-income/issuers/suggest": {
+      "get": {
+        "operationId": "fixed_income_issuer_suggest_api_v1_fixed_income_issuers_suggest_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "minLength": 2,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "bond_type",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 3,
+                  "minLength": 2,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Bond Type"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 10,
+              "maximum": 20,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FixedIncomeIssuerSuggestResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Fixed Income Issuer Suggest",
+        "tags": [
+          "fixed-income"
+        ]
+      }
+    },
+    "/api/v1/fred/search": {
+      "get": {
+        "operationId": "fred_search_endpoint_api_v1_fred_search_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "schema": {
+              "minLength": 2,
+              "title": "Q",
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 12,
+              "maximum": 12,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FredSearchResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Fred Search Endpoint",
+        "tags": [
+          "fred"
+        ]
+      }
+    },
+    "/api/v1/fred/series": {
+      "post": {
+        "operationId": "fred_series_endpoint_api_v1_fred_series_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FredSeriesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FredSeriesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Fred Series Endpoint",
+        "tags": [
+          "fred"
+        ]
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Health Api V1 Health Get",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/v1/help/faq": {
+      "get": {
+        "operationId": "help_faq_api_v1_help_faq_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HelpFaqResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Help Faq",
+        "tags": [
+          "help"
+        ]
+      }
+    },
+    "/api/v1/launchpads": {
+      "get": {
+        "operationId": "launchpads_list_api_v1_launchpads_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaunchpadListResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Launchpads List",
+        "tags": [
+          "launchpads"
+        ]
+      },
+      "post": {
+        "operationId": "launchpads_create_api_v1_launchpads_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LaunchpadCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaunchpadSnapshot"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Launchpads Create",
+        "tags": [
+          "launchpads"
+        ]
+      }
+    },
+    "/api/v1/launchpads/{launchpad_id}": {
+      "delete": {
+        "operationId": "launchpads_delete_api_v1_launchpads__launchpad_id__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "launchpad_id",
+            "required": true,
+            "schema": {
+              "title": "Launchpad Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaunchpadOperationResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Launchpads Delete",
+        "tags": [
+          "launchpads"
+        ]
+      },
+      "get": {
+        "operationId": "launchpads_get_api_v1_launchpads__launchpad_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "launchpad_id",
+            "required": true,
+            "schema": {
+              "title": "Launchpad Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaunchpadSnapshot"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Launchpads Get",
+        "tags": [
+          "launchpads"
+        ]
+      },
+      "put": {
+        "operationId": "launchpads_update_api_v1_launchpads__launchpad_id__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "launchpad_id",
+            "required": true,
+            "schema": {
+              "title": "Launchpad Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LaunchpadUpdateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaunchpadSnapshot"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Launchpads Update",
+        "tags": [
+          "launchpads"
+        ]
+      }
+    },
+    "/api/v1/launchpads/{launchpad_id}/duplicate": {
+      "post": {
+        "operationId": "launchpads_duplicate_api_v1_launchpads__launchpad_id__duplicate_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "launchpad_id",
+            "required": true,
+            "schema": {
+              "title": "Launchpad Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/LaunchpadDuplicateRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaunchpadSnapshot"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Launchpads Duplicate",
+        "tags": [
+          "launchpads"
+        ]
+      }
+    },
+    "/api/v1/launchpads/{launchpad_id}/set-default": {
+      "post": {
+        "operationId": "launchpads_set_default_api_v1_launchpads__launchpad_id__set_default_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "launchpad_id",
+            "required": true,
+            "schema": {
+              "title": "Launchpad Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LaunchpadSnapshot"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Launchpads Set Default",
+        "tags": [
+          "launchpads"
+        ]
+      }
+    },
+    "/api/v1/modules": {
+      "get": {
+        "operationId": "get_modules_api_v1_modules_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ModuleDescriptor"
+                  },
+                  "title": "Response Get Modules Api V1 Modules Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Modules",
+        "tags": [
+          "modules"
+        ]
+      }
+    },
+    "/api/v1/news/headlines": {
+      "get": {
+        "operationId": "news_headlines_api_v1_news_headlines_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 30,
+              "maximum": 200,
+              "minimum": 1,
+              "title": "Limit",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/NewsItem"
+                  },
+                  "title": "Response News Headlines Api V1 News Headlines Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "News Headlines",
+        "tags": [
+          "news"
+        ]
+      }
+    },
+    "/api/v1/news/lead": {
+      "get": {
+        "operationId": "news_lead_api_v1_news_lead_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "schema": {
+              "maxLength": 2000,
+              "minLength": 8,
+              "title": "Url",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NewsLeadPreview"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "News Lead",
+        "tags": [
+          "news"
+        ]
+      }
+    },
+    "/api/v1/portfolios": {
+      "get": {
+        "operationId": "portfolios_list_api_v1_portfolios_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/PortfolioSummary"
+                  },
+                  "title": "Response Portfolios List Api V1 Portfolios Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Portfolios List",
+        "tags": [
+          "portfolios"
+        ]
+      },
+      "post": {
+        "operationId": "portfolios_save_api_v1_portfolios_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PortfolioSaveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Portfolios Save Api V1 Portfolios Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Portfolios Save",
+        "tags": [
+          "portfolios"
+        ]
+      }
+    },
+    "/api/v1/portfolios/{name}": {
+      "delete": {
+        "operationId": "portfolios_delete_api_v1_portfolios__name__delete",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Portfolios Delete Api V1 Portfolios  Name  Delete",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Portfolios Delete",
+        "tags": [
+          "portfolios"
+        ]
+      },
+      "get": {
+        "operationId": "portfolios_get_api_v1_portfolios__name__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PortfolioSaveRequest"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Portfolios Get",
+        "tags": [
+          "portfolios"
+        ]
+      },
+      "put": {
+        "operationId": "portfolios_rename_api_v1_portfolios__name__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "schema": {
+              "title": "Name",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PortfolioRenameRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "boolean"
+                  },
+                  "title": "Response Portfolios Rename Api V1 Portfolios  Name  Put",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Portfolios Rename",
+        "tags": [
+          "portfolios"
+        ]
+      }
+    },
+    "/api/v1/quotes/bonds/curves": {
+      "get": {
+        "operationId": "get_quotes_bond_curves_api_v1_quotes_bonds_curves_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "regions",
+            "required": false,
+            "schema": {
+              "default": [
+                "US"
+              ],
+              "items": {
+                "type": "string"
+              },
+              "title": "Regions",
+              "type": "array"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BondCurvesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Quotes Bond Curves",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/api/v1/quotes/bonds/table": {
+      "get": {
+        "operationId": "get_quotes_bond_table_api_v1_quotes_bonds_table_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "region",
+            "required": false,
+            "schema": {
+              "default": "US",
+              "minLength": 1,
+              "title": "Region",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BondYieldTableResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Quotes Bond Table",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/api/v1/quotes/cache/clear": {
+      "post": {
+        "operationId": "clear_quotes_all_cache_api_v1_quotes_cache_clear_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Clear Quotes All Cache Api V1 Quotes Cache Clear Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Clear Quotes All Cache",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/api/v1/quotes/commodities": {
+      "get": {
+        "operationId": "get_quotes_commodities_api_v1_quotes_commodities_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommoditiesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Quotes Commodities",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/api/v1/quotes/indices": {
+      "get": {
+        "operationId": "get_quotes_indices_api_v1_quotes_indices_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "region",
+            "required": true,
+            "schema": {
+              "pattern": "^(global|americas|europeandafrica|asiapacific)$",
+              "title": "Region",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuotesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Quotes Indices",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/api/v1/quotes/indices/cache/clear": {
+      "post": {
+        "operationId": "clear_quotes_indices_cache_api_v1_quotes_indices_cache_clear_post",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "title": "Response Clear Quotes Indices Cache Api V1 Quotes Indices Cache Clear Post",
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Clear Quotes Indices Cache",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/api/v1/quotes/market-movers": {
+      "get": {
+        "operationId": "get_quotes_market_movers_api_v1_quotes_market_movers_get",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "ranking_set",
+            "required": false,
+            "schema": {
+              "default": "SP500",
+              "minLength": 1,
+              "title": "Ranking Set",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MarketMoversResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Get Quotes Market Movers",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/api/v1/quotes/market-movers/sets": {
+      "get": {
+        "operationId": "get_quotes_market_mover_sets_api_v1_quotes_market_movers_sets_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MarketMoverSetOption"
+                  },
+                  "title": "Response Get Quotes Market Mover Sets Api V1 Quotes Market Movers Sets Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Get Quotes Market Mover Sets",
+        "tags": [
+          "quotes"
+        ]
+      }
+    },
+    "/api/v1/simulator/export-pdf": {
+      "post": {
+        "operationId": "simulator_export_pdf_api_v1_simulator_export_pdf_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulatorPdfExportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Simulator Export Pdf",
+        "tags": [
+          "simulator"
+        ]
+      }
+    },
+    "/api/v1/simulator/run": {
+      "post": {
+        "operationId": "simulator_run_api_v1_simulator_run_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulatorRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulatorRunResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Simulator Run",
+        "tags": [
+          "simulator"
+        ]
+      }
+    },
+    "/api/v1/simulator/run-ft": {
+      "post": {
+        "operationId": "simulator_run_ft_api_v1_simulator_run_ft_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SimulatorFtRunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SimulatorFtRunResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Simulator Run Ft",
+        "tags": [
+          "simulator"
+        ]
+      }
+    }
+  }
+}

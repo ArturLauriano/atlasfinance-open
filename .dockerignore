@@ -1,0 +1,12 @@
+.git
+.gitignore
+.venv
+__pycache__
+*.pyc
+
+logs
+apps/frontend-shell/node_modules
+apps/frontend-shell/dist
+apps/market-api/.venv
+apps/market-api/__pycache__
+apps/market-api/.pytest_cache

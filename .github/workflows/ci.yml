@@ -1,0 +1,59 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+      - "feature/**"
+  pull_request:
+
+jobs:
+  backend-frontend:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend deps (dev)
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r apps/market-api/requirements-dev.txt
+
+      - name: Backend tests
+        working-directory: apps/market-api
+        run: pytest -q
+
+      - name: Export OpenAPI
+        run: python apps/market-api/scripts/export_openapi.py
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: apps/frontend-shell/package-lock.json
+
+      - name: Install frontend deps
+        working-directory: apps/frontend-shell
+        run: npm ci
+
+      - name: Generate frontend types
+        working-directory: apps/frontend-shell
+        run: npm run generate:types
+
+      - name: Check generated contracts are committed
+        run: git diff --exit-code -- packages/contracts/openapi/market-api.v1.json apps/frontend-shell/src/types/generated/openapi.ts
+
+      - name: Frontend typecheck
+        working-directory: apps/frontend-shell
+        run: npm run typecheck
+
+      - name: Frontend build
+        working-directory: apps/frontend-shell
+        run: npm run build

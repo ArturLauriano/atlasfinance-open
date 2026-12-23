@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+.venv_local/
+apps/market-api/.venv_local/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Cache
+.cache/
+apps/market-api/.cache/
+
+# Local logs / artifacts
+logs/
+
+# Env (mantem exemplos versionados)
+.env
+.env.*
+!.env.example
+!*.env.example
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Optional local fund identifiers; never commit private datasets.
+fund_catalog.csv
+fundos_completos_fundname_isin_roa.csv

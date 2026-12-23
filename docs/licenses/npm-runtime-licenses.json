@@ -1,0 +1,498 @@
+[
+  {
+    "name": "@babel/runtime",
+    "version": "7.28.6",
+    "license": "MIT",
+    "package_path": "node_modules/@babel/runtime",
+    "notices": [
+      "docs/licenses/npm-runtime/@babel__runtime-7.28.6-b0d8c4c3/LICENSE"
+    ]
+  },
+  {
+    "name": "@types/d3-array",
+    "version": "3.2.2",
+    "license": "MIT",
+    "package_path": "node_modules/@types/d3-array",
+    "notices": [
+      "docs/licenses/npm-runtime/@types__d3-array-3.2.2-ad4d248a/LICENSE"
+    ]
+  },
+  {
+    "name": "@types/d3-color",
+    "version": "3.1.3",
+    "license": "MIT",
+    "package_path": "node_modules/@types/d3-color",
+    "notices": [
+      "docs/licenses/npm-runtime/@types__d3-color-3.1.3-602110a4/LICENSE"
+    ]
+  },
+  {
+    "name": "@types/d3-ease",
+    "version": "3.0.2",
+    "license": "MIT",
+    "package_path": "node_modules/@types/d3-ease",
+    "notices": [
+      "docs/licenses/npm-runtime/@types__d3-ease-3.0.2-fbafe6d9/LICENSE"
+    ]
+  },
+  {
+    "name": "@types/d3-interpolate",
+    "version": "3.0.4",
+    "license": "MIT",
+    "package_path": "node_modules/@types/d3-interpolate",
+    "notices": [
+      "docs/licenses/npm-runtime/@types__d3-interpolate-3.0.4-09828c55/LICENSE"
+    ]
+  },
+  {
+    "name": "@types/d3-path",
+    "version": "3.1.1",
+    "license": "MIT",
+    "package_path": "node_modules/@types/d3-path",
+    "notices": [
+      "docs/licenses/npm-runtime/@types__d3-path-3.1.1-857caeaf/LICENSE"
+    ]
+  },
+  {
+    "name": "@types/d3-scale",
+    "version": "4.0.9",
+    "license": "MIT",
+    "package_path": "node_modules/@types/d3-scale",
+    "notices": [
+      "docs/licenses/npm-runtime/@types__d3-scale-4.0.9-e14f8790/LICENSE"
+    ]
+  },
+  {
+    "name": "@types/d3-shape",
+    "version": "3.1.8",
+    "license": "MIT",
+    "package_path": "node_modules/@types/d3-shape",
+    "notices": [
+      "docs/licenses/npm-runtime/@types__d3-shape-3.1.8-8da0dd22/LICENSE"
+    ]
+  },
+  {
+    "name": "@types/d3-time",
+    "version": "3.0.4",
+    "license": "MIT",
+    "package_path": "node_modules/@types/d3-time",
+    "notices": [
+      "docs/licenses/npm-runtime/@types__d3-time-3.0.4-15527324/LICENSE"
+    ]
+  },
+  {
+    "name": "@types/d3-timer",
+    "version": "3.0.2",
+    "license": "MIT",
+    "package_path": "node_modules/@types/d3-timer",
+    "notices": [
+      "docs/licenses/npm-runtime/@types__d3-timer-3.0.2-2d61d765/LICENSE"
+    ]
+  },
+  {
+    "name": "@types/prop-types",
+    "version": "15.7.15",
+    "license": "MIT",
+    "package_path": "node_modules/@types/prop-types",
+    "notices": [
+      "docs/licenses/npm-runtime/@types__prop-types-15.7.15-205b33f1/LICENSE"
+    ]
+  },
+  {
+    "name": "@types/react",
+    "version": "18.3.28",
+    "license": "MIT",
+    "package_path": "node_modules/@types/react",
+    "notices": [
+      "docs/licenses/npm-runtime/@types__react-18.3.28-2300dff8/LICENSE"
+    ]
+  },
+  {
+    "name": "clsx",
+    "version": "2.1.1",
+    "license": "MIT",
+    "package_path": "node_modules/clsx",
+    "notices": [
+      "docs/licenses/npm-runtime/clsx-2.1.1-d66d2554/license"
+    ]
+  },
+  {
+    "name": "csstype",
+    "version": "3.2.3",
+    "license": "MIT",
+    "package_path": "node_modules/csstype",
+    "notices": [
+      "docs/licenses/npm-runtime/csstype-3.2.3-8c4a8a76/LICENSE"
+    ]
+  },
+  {
+    "name": "d3-array",
+    "version": "3.2.4",
+    "license": "ISC",
+    "package_path": "node_modules/d3-array",
+    "notices": [
+      "docs/licenses/npm-runtime/d3-array-3.2.4-f1e9a8ff/LICENSE"
+    ]
+  },
+  {
+    "name": "d3-color",
+    "version": "3.1.0",
+    "license": "ISC",
+    "package_path": "node_modules/d3-color",
+    "notices": [
+      "docs/licenses/npm-runtime/d3-color-3.1.0-e73223f6/LICENSE"
+    ]
+  },
+  {
+    "name": "d3-ease",
+    "version": "3.0.1",
+    "license": "BSD-3-Clause",
+    "package_path": "node_modules/d3-ease",
+    "notices": [
+      "docs/licenses/npm-runtime/d3-ease-3.0.1-779dc8df/LICENSE"
+    ]
+  },
+  {
+    "name": "d3-format",
+    "version": "3.1.2",
+    "license": "ISC",
+    "package_path": "node_modules/d3-format",
+    "notices": [
+      "docs/licenses/npm-runtime/d3-format-3.1.2-34de8080/LICENSE"
+    ]
+  },
+  {
+    "name": "d3-interpolate",
+    "version": "3.0.1",
+    "license": "ISC",
+    "package_path": "node_modules/d3-interpolate",
+    "notices": [
+      "docs/licenses/npm-runtime/d3-interpolate-3.0.1-ede6e5e3/LICENSE"
+    ]
+  },
+  {
+    "name": "d3-path",
+    "version": "3.1.0",
+    "license": "ISC",
+    "package_path": "node_modules/d3-path",
+    "notices": [
+      "docs/licenses/npm-runtime/d3-path-3.1.0-3d9c861a/LICENSE"
+    ]
+  },
+  {
+    "name": "d3-scale",
+    "version": "4.0.2",
+    "license": "ISC",
+    "package_path": "node_modules/d3-scale",
+    "notices": [
+      "docs/licenses/npm-runtime/d3-scale-4.0.2-71961a99/LICENSE"
+    ]
+  },
+  {
+    "name": "d3-shape",
+    "version": "3.2.0",
+    "license": "ISC",
+    "package_path": "node_modules/d3-shape",
+    "notices": [
+      "docs/licenses/npm-runtime/d3-shape-3.2.0-5fc5058b/LICENSE"
+    ]
+  },
+  {
+    "name": "d3-time",
+    "version": "3.1.0",
+    "license": "ISC",
+    "package_path": "node_modules/d3-time",
+    "notices": [
+      "docs/licenses/npm-runtime/d3-time-3.1.0-f4e64306/LICENSE"
+    ]
+  },
+  {
+    "name": "d3-time-format",
+    "version": "4.1.0",
+    "license": "ISC",
+    "package_path": "node_modules/d3-time-format",
+    "notices": [
+      "docs/licenses/npm-runtime/d3-time-format-4.1.0-3ddedcd3/LICENSE"
+    ]
+  },
+  {
+    "name": "d3-timer",
+    "version": "3.0.1",
+    "license": "ISC",
+    "package_path": "node_modules/d3-timer",
+    "notices": [
+      "docs/licenses/npm-runtime/d3-timer-3.0.1-5d08ea60/LICENSE"
+    ]
+  },
+  {
+    "name": "decimal.js-light",
+    "version": "2.5.1",
+    "license": "MIT",
+    "package_path": "node_modules/decimal.js-light",
+    "notices": [
+      "docs/licenses/npm-runtime/decimal.js-light-2.5.1-8fc0c987/LICENCE.md"
+    ]
+  },
+  {
+    "name": "dom-helpers",
+    "version": "5.2.1",
+    "license": "MIT",
+    "package_path": "node_modules/dom-helpers",
+    "notices": [
+      "docs/licenses/npm-runtime/dom-helpers-5.2.1-46976d6e/LICENSE"
+    ]
+  },
+  {
+    "name": "eventemitter3",
+    "version": "4.0.7",
+    "license": "MIT",
+    "package_path": "node_modules/eventemitter3",
+    "notices": [
+      "docs/licenses/npm-runtime/eventemitter3-4.0.7-e9eb74a1/LICENSE"
+    ]
+  },
+  {
+    "name": "fancy-canvas",
+    "version": "2.1.0",
+    "license": "MIT",
+    "package_path": "node_modules/fancy-canvas",
+    "notices": []
+  },
+  {
+    "name": "fast-equals",
+    "version": "5.4.0",
+    "license": "MIT",
+    "package_path": "node_modules/fast-equals",
+    "notices": [
+      "docs/licenses/npm-runtime/fast-equals-5.4.0-b508e983/LICENSE"
+    ]
+  },
+  {
+    "name": "internmap",
+    "version": "2.0.3",
+    "license": "ISC",
+    "package_path": "node_modules/internmap",
+    "notices": [
+      "docs/licenses/npm-runtime/internmap-2.0.3-2b3d70aa/LICENSE"
+    ]
+  },
+  {
+    "name": "js-tokens",
+    "version": "4.0.0",
+    "license": "MIT",
+    "package_path": "node_modules/js-tokens",
+    "notices": [
+      "docs/licenses/npm-runtime/js-tokens-4.0.0-0fe19584/LICENSE"
+    ]
+  },
+  {
+    "name": "lightweight-charts",
+    "version": "4.2.3",
+    "license": "Apache-2.0",
+    "package_path": "node_modules/lightweight-charts",
+    "notices": [
+      "docs/licenses/npm-runtime/lightweight-charts-4.2.3-59fee285/LICENSE"
+    ]
+  },
+  {
+    "name": "lodash",
+    "version": "4.17.23",
+    "license": "MIT",
+    "package_path": "node_modules/lodash",
+    "notices": [
+      "docs/licenses/npm-runtime/lodash-4.17.23-f3bde40a/LICENSE"
+    ]
+  },
+  {
+    "name": "loose-envify",
+    "version": "1.4.0",
+    "license": "MIT",
+    "package_path": "node_modules/loose-envify",
+    "notices": [
+      "docs/licenses/npm-runtime/loose-envify-1.4.0-f423fcb1/LICENSE"
+    ]
+  },
+  {
+    "name": "object-assign",
+    "version": "4.1.1",
+    "license": "MIT",
+    "package_path": "node_modules/object-assign",
+    "notices": [
+      "docs/licenses/npm-runtime/object-assign-4.1.1-c145d125/license"
+    ]
+  },
+  {
+    "name": "plotly.js-dist-min",
+    "version": "2.30.0",
+    "license": "MIT",
+    "package_path": "node_modules/plotly.js-dist-min",
+    "notices": [
+      "docs/licenses/npm-runtime/plotly.js-dist-min-2.30.0-ee495f0a/LICENSE"
+    ]
+  },
+  {
+    "name": "prop-types",
+    "version": "15.8.1",
+    "license": "MIT",
+    "package_path": "node_modules/prop-types",
+    "notices": [
+      "docs/licenses/npm-runtime/prop-types-15.8.1-38336846/LICENSE"
+    ]
+  },
+  {
+    "name": "react-is",
+    "version": "16.13.1",
+    "license": "MIT",
+    "package_path": "node_modules/prop-types/node_modules/react-is",
+    "notices": []
+  },
+  {
+    "name": "react",
+    "version": "18.3.1",
+    "license": "MIT",
+    "package_path": "node_modules/react",
+    "notices": [
+      "docs/licenses/npm-runtime/react-18.3.1-c32755ef/LICENSE"
+    ]
+  },
+  {
+    "name": "react-dom",
+    "version": "18.3.1",
+    "license": "MIT",
+    "package_path": "node_modules/react-dom",
+    "notices": [
+      "docs/licenses/npm-runtime/react-dom-18.3.1-d5a4b102/LICENSE"
+    ]
+  },
+  {
+    "name": "react-draggable",
+    "version": "4.5.0",
+    "license": "MIT",
+    "package_path": "node_modules/react-draggable",
+    "notices": [
+      "docs/licenses/npm-runtime/react-draggable-4.5.0-4692fe6b/LICENSE"
+    ]
+  },
+  {
+    "name": "react-grid-layout",
+    "version": "1.5.3",
+    "license": "MIT",
+    "package_path": "node_modules/react-grid-layout",
+    "notices": [
+      "docs/licenses/npm-runtime/react-grid-layout-1.5.3-b6e1d75c/LICENSE"
+    ]
+  },
+  {
+    "name": "fast-equals",
+    "version": "4.0.3",
+    "license": "MIT",
+    "package_path": "node_modules/react-grid-layout/node_modules/fast-equals",
+    "notices": []
+  },
+  {
+    "name": "react-is",
+    "version": "18.3.1",
+    "license": "MIT",
+    "package_path": "node_modules/react-is",
+    "notices": [
+      "docs/licenses/npm-runtime/react-is-18.3.1-083c4f82/LICENSE"
+    ]
+  },
+  {
+    "name": "react-resizable",
+    "version": "3.1.3",
+    "license": "MIT",
+    "package_path": "node_modules/react-resizable",
+    "notices": [
+      "docs/licenses/npm-runtime/react-resizable-3.1.3-afaebb2f/LICENSE"
+    ]
+  },
+  {
+    "name": "react-smooth",
+    "version": "4.0.4",
+    "license": "MIT",
+    "package_path": "node_modules/react-smooth",
+    "notices": [
+      "docs/licenses/npm-runtime/react-smooth-4.0.4-8cf626b5/LICENSE"
+    ]
+  },
+  {
+    "name": "react-transition-group",
+    "version": "4.4.5",
+    "license": "BSD-3-Clause",
+    "package_path": "node_modules/react-transition-group",
+    "notices": [
+      "docs/licenses/npm-runtime/react-transition-group-4.4.5-6ad90b78/LICENSE"
+    ]
+  },
+  {
+    "name": "recharts",
+    "version": "2.15.4",
+    "license": "MIT",
+    "package_path": "node_modules/recharts",
+    "notices": [
+      "docs/licenses/npm-runtime/recharts-2.15.4-7dee6385/LICENSE"
+    ]
+  },
+  {
+    "name": "recharts-scale",
+    "version": "0.4.5",
+    "license": "MIT",
+    "package_path": "node_modules/recharts-scale",
+    "notices": [
+      "docs/licenses/npm-runtime/recharts-scale-0.4.5-d2975b2b/LICENSE"
+    ]
+  },
+  {
+    "name": "resize-observer-polyfill",
+    "version": "1.5.1",
+    "license": "MIT",
+    "package_path": "node_modules/resize-observer-polyfill",
+    "notices": [
+      "docs/licenses/npm-runtime/resize-observer-polyfill-1.5.1-3d6ec5c7/LICENSE"
+    ]
+  },
+  {
+    "name": "scheduler",
+    "version": "0.23.2",
+    "license": "MIT",
+    "package_path": "node_modules/scheduler",
+    "notices": [
+      "docs/licenses/npm-runtime/scheduler-0.23.2-7bf6cc1c/LICENSE"
+    ]
+  },
+  {
+    "name": "tiny-invariant",
+    "version": "1.3.3",
+    "license": "MIT",
+    "package_path": "node_modules/tiny-invariant",
+    "notices": [
+      "docs/licenses/npm-runtime/tiny-invariant-1.3.3-6671cdc5/LICENSE"
+    ]
+  },
+  {
+    "name": "use-sync-external-store",
+    "version": "1.6.0",
+    "license": "MIT",
+    "package_path": "node_modules/use-sync-external-store",
+    "notices": [
+      "docs/licenses/npm-runtime/use-sync-external-store-1.6.0-6ea4d325/LICENSE"
+    ]
+  },
+  {
+    "name": "victory-vendor",
+    "version": "36.9.2",
+    "license": "MIT AND ISC",
+    "package_path": "node_modules/victory-vendor",
+    "notices": []
+  },
+  {
+    "name": "zustand",
+    "version": "4.5.7",
+    "license": "MIT",
+    "package_path": "node_modules/zustand",
+    "notices": [
+      "docs/licenses/npm-runtime/zustand-4.5.7-d9bbf2dc/LICENSE"
+    ]
+  }
+]
